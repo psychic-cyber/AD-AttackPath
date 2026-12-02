@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.kirbi
+*.ccache
+datasets/
+*.vdi
+*.vmdk
+*.vbox
+*.iso
