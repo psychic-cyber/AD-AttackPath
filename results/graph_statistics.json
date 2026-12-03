@@ -1,0 +1,129 @@
+{
+  "graph_type": "MultiDiGraph",
+  "nodes": 1107,
+  "edges": 7128,
+  "density": 0.0058219027036563314,
+  "weakly_connected_components": 1,
+  "strongly_connected_components": 395,
+  "largest_weak_component": 1107,
+  "largest_strong_component": 712,
+  "node_types": {
+    "Domain": 1,
+    "OU": 48,
+    "Group": 202,
+    "User": 507,
+    "Container": 1,
+    "GPO": 41,
+    "Computer": 309,
+    "Compromised": 4
+  },
+  "relationship_types": {
+    "Contains": 1064,
+    "Owns": 53,
+    "WriteOwner": 108,
+    "WriteDacl": 105,
+    "GetChanges": 3,
+    "GetChangesAll": 2,
+    "AllExtendedRights": 26,
+    "GenericWrite": 99,
+    "CanRDP": 20,
+    "ForceChangePassword": 8,
+    "AddSelf": 15,
+    "MemberOf": 5097,
+    "AddMember": 6,
+    "GenericAll": 168,
+    "AdminTo": 46,
+    "ReadLAPSPassword": 23,
+    "AllowedToDelegate": 26,
+    "ExecuteDCOM": 22,
+    "GpLink": 42,
+    "HasSession": 149,
+    "CanPSRemote": 18,
+    "SQLAdmin": 12,
+    "AllowedToAct": 16
+  },
+  "top_in_degree": [
+    [
+      "78",
+      510
+    ],
+    [
+      "77",
+      186
+    ],
+    [
+      "1038",
+      50
+    ],
+    [
+      "1076",
+      50
+    ],
+    [
+      "1012",
+      46
+    ],
+    [
+      "987",
+      46
+    ],
+    [
+      "993",
+      45
+    ],
+    [
+      "1040",
+      44
+    ],
+    [
+      "1070",
+      44
+    ],
+    [
+      "1075",
+      44
+    ]
+  ],
+  "top_out_degree": [
+    [
+      "26",
+      425
+    ],
+    [
+      "40",
+      238
+    ],
+    [
+      "70",
+      146
+    ],
+    [
+      "69",
+      102
+    ],
+    [
+      "64",
+      60
+    ],
+    [
+      "28",
+      43
+    ],
+    [
+      "102",
+      41
+    ],
+    [
+      "29",
+      36
+    ],
+    [
+      "32",
+      35
+    ],
+    [
+      "983",
+      34
+    ]
+  ]
+}

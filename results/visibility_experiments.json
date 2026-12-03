@@ -1,0 +1,177 @@
+[
+  {
+    "missing_rate": 0.0,
+    "seed": 11,
+    "nodes": 1107,
+    "edges": 7128,
+    "removed_edges": 0
+  },
+  {
+    "missing_rate": 0.0,
+    "seed": 22,
+    "nodes": 1107,
+    "edges": 7128,
+    "removed_edges": 0
+  },
+  {
+    "missing_rate": 0.0,
+    "seed": 33,
+    "nodes": 1107,
+    "edges": 7128,
+    "removed_edges": 0
+  },
+  {
+    "missing_rate": 0.0,
+    "seed": 44,
+    "nodes": 1107,
+    "edges": 7128,
+    "removed_edges": 0
+  },
+  {
+    "missing_rate": 0.0,
+    "seed": 55,
+    "nodes": 1107,
+    "edges": 7128,
+    "removed_edges": 0
+  },
+  {
+    "missing_rate": 0.1,
+    "seed": 11,
+    "nodes": 1107,
+    "edges": 6415,
+    "removed_edges": 713
+  },
+  {
+    "missing_rate": 0.1,
+    "seed": 22,
+    "nodes": 1107,
+    "edges": 6415,
+    "removed_edges": 713
+  },
+  {
+    "missing_rate": 0.1,
+    "seed": 33,
+    "nodes": 1107,
+    "edges": 6415,
+    "removed_edges": 713
+  },
+  {
+    "missing_rate": 0.1,
+    "seed": 44,
+    "nodes": 1107,
+    "edges": 6415,
+    "removed_edges": 713
+  },
+  {
+    "missing_rate": 0.1,
+    "seed": 55,
+    "nodes": 1107,
+    "edges": 6415,
+    "removed_edges": 713
+  },
+  {
+    "missing_rate": 0.2,
+    "seed": 11,
+    "nodes": 1107,
+    "edges": 5702,
+    "removed_edges": 1426
+  },
+  {
+    "missing_rate": 0.2,
+    "seed": 22,
+    "nodes": 1107,
+    "edges": 5702,
+    "removed_edges": 1426
+  },
+  {
+    "missing_rate": 0.2,
+    "seed": 33,
+    "nodes": 1107,
+    "edges": 5702,
+    "removed_edges": 1426
+  },
+  {
+    "missing_rate": 0.2,
+    "seed": 44,
+    "nodes": 1107,
+    "edges": 5702,
+    "removed_edges": 1426
+  },
+  {
+    "missing_rate": 0.2,
+    "seed": 55,
+    "nodes": 1107,
+    "edges": 5702,
+    "removed_edges": 1426
+  },
+  {
+    "missing_rate": 0.3,
+    "seed": 11,
+    "nodes": 1107,
+    "edges": 4990,
+    "removed_edges": 2138
+  },
+  {
+    "missing_rate": 0.3,
+    "seed": 22,
+    "nodes": 1107,
+    "edges": 4990,
+    "removed_edges": 2138
+  },
+  {
+    "missing_rate": 0.3,
+    "seed": 33,
+    "nodes": 1107,
+    "edges": 4990,
+    "removed_edges": 2138
+  },
+  {
+    "missing_rate": 0.3,
+    "seed": 44,
+    "nodes": 1107,
+    "edges": 4990,
+    "removed_edges": 2138
+  },
+  {
+    "missing_rate": 0.3,
+    "seed": 55,
+    "nodes": 1107,
+    "edges": 4990,
+    "removed_edges": 2138
+  },
+  {
+    "missing_rate": 0.4,
+    "seed": 11,
+    "nodes": 1107,
+    "edges": 4277,
+    "removed_edges": 2851
+  },
+  {
+    "missing_rate": 0.4,
+    "seed": 22,
+    "nodes": 1107,
+    "edges": 4277,
+    "removed_edges": 2851
+  },
+  {
+    "missing_rate": 0.4,
+    "seed": 33,
+    "nodes": 1107,
+    "edges": 4277,
+    "removed_edges": 2851
+  },
+  {
+    "missing_rate": 0.4,
+    "seed": 44,
+    "nodes": 1107,
+    "edges": 4277,
+    "removed_edges": 2851
+  },
+  {
+    "missing_rate": 0.4,
+    "seed": 55,
+    "nodes": 1107,
+    "edges": 4277,
+    "removed_edges": 2851
+  }
+]

@@ -1,0 +1,116 @@
+=== AD RELATIONSHIP SEMANTICS AUDIT ===
+
+AddMember
+  ('Group',) -> ('OU',): 6
+
+AddSelf
+  ('Group',) -> ('OU',): 15
+
+AdminTo
+  ('Group',) -> ('OU',): 26
+  ('User',) -> ('Computer',): 16
+  ('Group',) -> ('Computer',): 3
+  ('Group',) -> ('Group',): 1
+
+AllExtendedRights
+  ('Group',) -> ('OU',): 16
+  ('Group',) -> ('User',): 8
+  ('Group',) -> ('Domain',): 2
+
+AllowedToAct
+  ('User',) -> ('Computer',): 15
+  ('Compromised', 'User') -> ('Computer',): 1
+
+AllowedToDelegate
+  ('User',) -> ('Computer',): 23
+  ('Compromised', 'User') -> ('Computer',): 2
+  ('Group',) -> ('OU',): 1
+
+CanPSRemote
+  ('User',) -> ('Computer',): 18
+
+CanRDP
+  ('User',) -> ('Computer',): 16
+  ('Group',) -> ('OU',): 4
+
+Contains
+  ('OU',) -> ('User',): 497
+  ('OU',) -> ('Computer',): 309
+  ('OU',) -> ('Group',): 159
+  ('OU',) -> ('OU',): 44
+  ('Container',) -> ('GPO',): 41
+  ('Domain',) -> ('OU',): 4
+  ('Domain',) -> ('User',): 4
+  ('OU',) -> ('Compromised', 'User'): 4
+  ('OU',) -> ('Group', 'User'): 2
+
+ExecuteDCOM
+  ('User',) -> ('Computer',): 19
+  ('Group',) -> ('OU',): 3
+
+ForceChangePassword
+  ('Group',) -> ('OU',): 8
+
+GenericAll
+  ('Group',) -> ('Group',): 108
+  ('Group',) -> ('OU',): 47
+  ('Group',) -> ('User',): 6
+  ('Group',) -> ('Group', 'User'): 6
+  ('Group',) -> ('Domain',): 1
+
+GenericWrite
+  ('Group',) -> ('Group',): 66
+  ('Group',) -> ('OU',): 21
+  ('Group',) -> ('User',): 8
+  ('Group',) -> ('Group', 'User'): 2
+  ('Group',) -> ('Container',): 2
+
+GetChanges
+  ('Group',) -> ('Domain',): 3
+
+GetChangesAll
+  ('Group',) -> ('Domain',): 2
+
+GpLink
+  ('GPO',) -> ('OU',): 41
+  ('GPO',) -> ('Domain',): 1
+
+HasSession
+  ('Computer',) -> ('User',): 139
+  ('User',) -> ('Computer',): 10
+
+MemberOf
+  ('User',) -> ('Group',): 4746
+  ('Computer',) -> ('Group',): 184
+  ('Group',) -> ('Group',): 103
+  ('Compromised', 'User') -> ('Group',): 43
+  ('Group', 'User') -> ('Group',): 21
+
+Owns
+  ('Group',) -> ('Group',): 46
+  ('Group',) -> ('User',): 4
+  ('Group',) -> ('Domain',): 2
+  ('Group',) -> ('Container',): 1
+
+ReadLAPSPassword
+  ('User',) -> ('Computer',): 19
+  ('Group',) -> ('OU',): 4
+
+SQLAdmin
+  ('User',) -> ('Computer',): 12
+
+WriteDacl
+  ('Group',) -> ('Group',): 67
+  ('Group',) -> ('OU',): 24
+  ('Group',) -> ('User',): 8
+  ('Group',) -> ('Domain',): 2
+  ('Group',) -> ('Group', 'User'): 2
+  ('Group',) -> ('Container',): 2
+
+WriteOwner
+  ('Group',) -> ('Group',): 66
+  ('Group',) -> ('OU',): 28
+  ('Group',) -> ('User',): 8
+  ('Group',) -> ('Domain',): 2
+  ('Group',) -> ('Group', 'User'): 2
+  ('Group',) -> ('Container',): 2
