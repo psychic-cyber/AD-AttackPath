@@ -3,7 +3,11 @@ import json
 import random
 from pathlib import Path
 
-from build_graph import build_graph, load_records, DATASET_PATH
+from scripts.build_graph import (
+    DATASET_PATH,
+    build_graph,
+    load_records,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"

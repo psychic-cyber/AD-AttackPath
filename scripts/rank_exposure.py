@@ -73,7 +73,7 @@ def calculate_exposure_ranking(graph, targets):
 
         ranking.append({
             "node_id": str(node),
-            "score": round(score, 6),
+            "score": score,
             "reachable_targets": reachable_targets,
             "nearest_distance": nearest_distance,
         })
