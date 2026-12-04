@@ -1,0 +1,1183 @@
+
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+
+\title{
+Robustness of Active Directory Attack-Path Ranking
+Under Incomplete Graph Visibility:
+An Empirical Study Using Synthetic Attack Graphs
+}
+
+
+\author{
+\IEEEauthorblockN{
+Zaeem Ahmad\textsuperscript{1},
+Muhammad Ehsan Ul Haq\textsuperscript{1}
+}
+\IEEEauthorblockA{
+\textsuperscript{1}King Fahd University
+of Petroleum and Minerals\\
+Dhahran, Saudi Arabia
+}
+}
+
+\begin{document}
+
+\maketitle
+
+
+
+\begin{abstract}
+This paper investigates the robustness of
+Active Directory (AD) structural exposure
+rankings under incomplete relationship
+visibility. Using a synthetic AD attack graph
+generated with ADSynth, we evaluate ranking
+stability, privileged-target reachability,
+and relationship-category sensitivity under
+controlled relationship masking at rates
+of 0\%, 10\%, 20\%, 30\%, and 40\%.
+A separate machine learning evaluation uses
+five independently generated synthetic AD
+graphs with graph-level training, validation,
+and held-out test partitions to compare
+direct structural scoring against an enhanced
+Random Forest estimator.
+
+Under uniform masking, mean Spearman ranking
+correlation decreases from 1.000 at full
+visibility to 0.588 at 40\% missing
+relationships, while mean privileged-target
+reachability loss increases to approximately
+0.543 targets per candidate. Membership
+relationships exhibit the strongest ranking
+sensitivity under the evaluated
+category-specific masking conditions.
+
+On the held-out synthetic test graph, direct
+structural scoring achieves a mean absolute
+error of 0.06564 and Spearman correlation
+of 0.75196, compared with 0.13631 and
+0.46967 for Random Forest, respectively.
+Random Forest achieves slightly lower
+root mean squared error.
+
+These findings demonstrate the sensitivity
+of structural exposure estimates to incomplete
+graph observations and highlight the importance
+of evaluating learned estimators against
+transparent structural baselines. Conclusions
+are limited to the evaluated synthetic graphs
+and structural exposure model.
+\end{abstract}
+
+
+
+\begin{IEEEkeywords}
+Active Directory, Attack Graphs, Graph Visibility,
+Cybersecurity, Risk Ranking, Machine Learning
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+
+Active Directory (AD) is widely used to manage identities,
+authentication, group memberships, and access permissions
+within enterprise environments. The relationships among
+users, groups, computers, and privileged resources create
+complex security dependencies that can be represented
+using directed attack graphs. Such graph representations
+support defensive analysis by identifying potential paths
+toward high-privilege assets and helping security teams
+prioritize investigation and remediation.
+
+Prior research has investigated the generation and
+analysis of Active Directory attack graphs.
+ADSynth provides a synthetic graph-generation framework
+that models organizational structures and
+security-relevant misconfigurations~\cite{nguyen2024adsynth}.
+Other studies have examined attack-path prioritization,
+including the limitations of shortest-path-based
+management strategies~\cite{zhang2025chokepoints}.
+These approaches demonstrate the usefulness of
+graph-based security analysis while motivating careful
+evaluation of the assumptions underlying
+security prioritization.
+
+A central practical concern is that an observed
+Active Directory graph may be incomplete.
+Security data collection can fail to reveal
+some relationships because of collection limitations,
+restricted visibility, or incomplete observations.
+Consequently, the graph available to a defender
+may differ from the underlying security environment.
+Missing relationships can alter calculated reachability,
+shortest-path distances, and the relative ranking
+of potentially exposed principals.
+
+This paper investigates the robustness of
+privileged-target structural exposure rankings
+under controlled relationship visibility loss.
+Unlike defensive edge-removal approaches that
+modify the modeled security configuration,
+our experiments preserve a complete reference graph
+while withholding selected relationships
+from the observed graph.
+
+Using five independently seeded synthetic AD graphs,
+we evaluate uniform and relationship-specific
+visibility loss, measure changes in ranking agreement
+and privileged-target reachability, and compare
+direct structural scoring with graph-derived
+machine learning estimators.
+
+The study addresses three research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} How does missing relationship
+    visibility affect structural exposure-ranking
+    stability?
+
+    \item \textbf{RQ2:} Which categories of AD
+    relationships most strongly influence
+    reachability and ranking agreement?
+
+    \item \textbf{RQ3:} Can graph-derived machine
+    learning improve complete-graph exposure
+    estimation relative to direct scoring
+    of incomplete observed graphs?
+\end{itemize}
+
+The main contributions of this study are
+summarized as follows:
+
+\begin{itemize}
+    \item \textbf{Visibility-loss robustness analysis:}
+    We quantify changes in structural exposure
+    rankings and privileged-target reachability
+    under controlled relationship masking
+    using a synthetic Active Directory graph.
+
+    \item \textbf{Relationship-specific sensitivity:}
+    We compare four security-relevant relationship
+    categories to identify which missing
+    relationships most strongly influence
+    structural ranking agreement within
+    the evaluated graph.
+
+    \item \textbf{Graph-level machine learning evaluation:}
+    We compare direct observed-graph structural
+    scoring against an enhanced Random Forest
+    estimator using five independently generated
+    synthetic graphs and a held-out test graph.
+\end{itemize}
+
+The contribution is an empirical characterization
+of structural exposure-estimation robustness,
+rather than a new exploitation technique or
+a claim of universally superior risk prediction.
+
+
+
+\section{Background and Related Work}
+
+\subsection{Active Directory Attack Graphs}
+
+Active Directory environments contain security-relevant
+relationships among identities, groups, computers,
+organizational units, and access-control permissions.
+Attack-graph representations model selected relationships
+as directed connections between security principals
+and resources. Graph traversal can then identify
+potential routes toward privileged targets.
+
+ADSynth generates synthetic Active Directory attack
+graphs that incorporate organizational structures,
+group memberships, administrative relationships,
+and security misconfigurations~\cite{nguyen2024adsynth}.
+Its synthetic datasets provide a controlled foundation
+for studying graph-based security analysis without
+collecting sensitive information from production
+enterprise environments.
+
+\subsection{Attack-Path Prioritization and Defense}
+
+Attack-path analysis commonly uses graph connectivity
+and path information to identify potentially exposed
+principals and prioritize defensive investigation.
+
+Zhang et al.\ examined limitations of shortest-path-based
+attack-path management and proposed a connection-based
+choke-point metric~\cite{zhang2025chokepoints}.
+Their findings motivate evaluating the stability
+of graph-derived prioritization rather than assuming
+that shortest paths alone provide a complete measure
+of defensive importance.
+
+Other research has investigated defensive modification
+of Active Directory attack graphs.
+Zhang et al.\ developed anytime algorithms for
+partitioning attack graphs through selected edge
+removal~\cite{zhang2024partitioning}.
+Nguyen et al.\ introduced an alpha-metagraph
+representation that captures dependencies between
+permissions and supports scalable AD defense
+analysis~\cite{nguyen2025metagraph}.
+
+These approaches focus on identifying or modifying
+security-relevant connections. However, removing
+a permission from the underlying security environment
+is conceptually different from failing to observe
+an existing relationship.
+
+\subsection{Incomplete Security Models}
+
+Incomplete information has also been examined
+in broader attack-graph and attack-tree research.
+
+Zeng et al.\ surveyed attack-graph analysis methods
+from the perspective of data and knowledge
+processing~\cite{zeng2019survey}.
+Buldas et al.\ investigated quantitative evaluation
+of attack trees when attribute information is
+incomplete~\cite{buldas2020incomplete}.
+
+More recently, Palma et al.\ investigated
+progressive attack-graph generation using partial
+graph representations and statistical quality
+considerations~\cite{palma2025progressive}.
+Zenitani provided an explanatory overview of
+attack-graph analysis concepts and methodological
+issues~\cite{zenitani2023guide}.
+
+
+
+\begin{table}[t]
+\caption{Positioning of Related Research}
+\label{tab:related_work}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.23\columnwidth}
+                p{0.32\columnwidth}
+                p{0.35\columnwidth}@{}}
+\toprule
+Study & Primary focus & Relation to this work \\
+\midrule
+ADSynth~\cite{nguyen2024adsynth}
+& Synthetic AD graphs
+& Experimental graph source \\
+
+Zhang et al.~\cite{zhang2025chokepoints}
+& Attack-path choke points
+& Prioritization context \\
+
+Zhang et al.~\cite{zhang2024partitioning}
+& Defensive graph partitioning
+& Edge-removal contrast \\
+
+Buldas et al.~\cite{buldas2020incomplete}
+& Incomplete attack-tree attributes
+& Related uncertainty model \\
+
+Palma et al.~\cite{palma2025progressive}
+& Progressive attack-graph generation
+& Partial-graph context \\
+
+\textbf{This study}
+& \textbf{Incomplete AD graph visibility}
+& \textbf{Ranking and reachability robustness} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Table~\ref{tab:related_work} summarizes the
+relationship between representative prior
+research and the present study.
+
+The distinction is experimental rather than
+a claim that incomplete security information
+has not previously been studied. Here,
+relationships are withheld from an observed
+Active Directory graph while the complete
+reference graph remains unchanged, enabling
+direct measurement of structural ranking
+and reachability disagreement.
+
+
+
+
+\subsection{Research Positioning}
+
+The present study focuses on the empirical robustness
+of privileged-target structural exposure rankings
+when relationships are absent from an observed
+Active Directory graph.
+
+Unlike defensive edge-removal optimization,
+the complete reference graph remains unchanged
+throughout the experiments. Missing relationships
+are introduced only into the observed graph.
+
+The study combines uniform relationship masking,
+relationship-category sensitivity analysis,
+and graph-level machine learning evaluation
+to characterize ranking disagreement under
+controlled synthetic visibility loss.
+
+The resulting contribution is a bounded empirical
+comparison of structural exposure estimation
+methods rather than a new attack-graph generation
+algorithm or exploitation technique.
+
+
+
+\section{Methodology}
+
+\subsection{Research Design}
+
+We conducted a controlled experimental study to
+evaluate the robustness of Active Directory (AD)
+structural exposure rankings under incomplete
+relationship visibility.
+
+Let $G=(V,E)$ represent a complete synthetic AD
+graph, where $V$ denotes security-related objects
+and $E$ denotes directed relationships.
+For a missing-relationship rate $p$, an observed
+graph is constructed as
+\begin{equation}
+G_p=(V,E\setminus M_p),
+\end{equation}
+where $M_p\subseteq E$ represents the relationships
+withheld from observation.
+
+The complete reference graph is preserved
+throughout the experiments. Therefore, masking
+represents observational incompleteness rather
+than actual removal of permissions from an
+Active Directory environment.
+
+
+Figure~\ref{fig:research_workflow} summarizes
+the experimental methodology. Two separate
+evaluation branches were used: a single-graph
+visibility-robustness analysis for RQ1 and RQ2,
+and a five-graph machine learning evaluation
+for RQ3.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[
+        width=\textwidth
+    ]{figures/research_workflow.png}
+    \caption{Overview of the research methodology.
+    RQ1 and RQ2 evaluate uniform and
+    relationship-category-specific masking
+    as separate experiments on one synthetic
+    reference graph. RQ3 compares direct
+    structural scoring and Random Forest
+    estimation using graph-level training,
+    validation, and held-out test partitions.}
+    \label{fig:research_workflow}
+\end{figure*}
+
+
+\subsection{Synthetic Dataset Generation}
+
+Five synthetic AD graphs were generated using
+ADSynth~\cite{nguyen2024adsynth}.
+All graph realizations used the same generation
+configuration with random seeds ranging from
+one to five.
+
+The resulting graphs contained between 1,107
+and 1,113 nodes and between 7,084 and 7,189
+relationships.
+
+Each graph was represented as a directed
+multigraph to preserve relationship direction
+and multiple relationships between the same
+pair of objects.
+
+\subsection{Privileged Targets and Graph Projection}
+
+Four privileged AD groups were selected as
+reference targets: Administrators, Domain
+Admins, Enterprise Admins, and Schema Admins.
+
+Target discovery used group-name identification
+followed by verification of expected security
+identifier (SID) patterns.
+
+
+A security-aware projection retained nine
+directed relationship types:
+\texttt{MemberOf}, \texttt{GenericAll},
+\texttt{GenericWrite}, \texttt{WriteDacl},
+\texttt{WriteOwner}, \texttt{AdminTo},
+\texttt{AddMember}, \texttt{AddSelf},
+and \texttt{ForceChangePassword}.
+All original nodes were preserved, while
+relationships outside this policy were excluded
+from structural exposure analysis.
+
+
+The projection does not model every conditional
+Active Directory permission dependency.
+Consequently, reachability in the projected
+graph is interpreted as a structural exposure
+proxy rather than proof of exploitability.
+
+\subsection{Structural Exposure Scoring}
+
+For a candidate node $v$, let $R(v)$ denote
+the number of reachable privileged targets,
+and let $d_{\min}(v)$ denote the shortest
+directed path distance to the nearest
+reachable privileged target.
+
+The structural exposure score is defined as
+\begin{equation}
+S(v)=
+\begin{cases}
+\dfrac{R(v)}{1+d_{\min}(v)}, & R(v)>0,\\
+0, & R(v)=0.
+\end{cases}
+\end{equation}
+
+Higher scores indicate greater structural
+proximity and connectivity to privileged
+targets under the selected graph semantics.
+
+Complete-graph scores serve as reference
+values for evaluating observed-graph estimates.
+
+\subsection{Visibility-Loss Experiments}
+
+Relationship masking was evaluated at rates
+of 0\%, 10\%, 20\%, 30\%, and 40\%.
+
+Five masking seeds were used for repeated
+experiments under each visibility condition.
+
+
+For uniform visibility loss, the experiment
+first constructed the security-aware graph
+projection. Each observed graph was then
+created as a copy of this projection.
+
+For a masking rate $p$, exactly
+$\operatorname{round}(p|E|)$ directed
+multigraph edges were sampled uniformly
+without replacement using a seeded
+pseudorandom number generator.
+
+Individual edges were identified by their
+source, destination, and multigraph key.
+The sampled edges were removed only from
+the observed copy, preserving all nodes
+and the complete reference projection.
+
+Five masking seeds (11, 22, 33, 44, and 55)
+were evaluated at each masking rate,
+producing 25 ranking-stability runs.
+
+Separate relationship-specific experiments
+restricted masking to selected relationship
+categories, including membership,
+ACL permissions, administrative access,
+and group modification.
+
+The ranking-stability and relationship-specific
+sensitivity experiments used a single
+synthetic reference graph with five masking
+seeds per evaluated condition.
+
+The relationship-specific analysis comprised
+100 masking runs across four categories,
+five masking rates, and five random seeds.
+These repetitions characterize masking
+variability within the selected graph rather
+than variation across independently generated
+graphs.
+
+The observed graph retained the original
+nodes while selected relationships were
+withheld.
+
+Ranking agreement was evaluated using
+Spearman rank correlation and top-$K$
+overlap. Reachability loss was also measured
+relative to the complete reference graph.
+
+
+For each candidate $v$, let $R_G(v)$ and
+$R_{G_p}(v)$ denote the number of reachable
+privileged targets in the complete and
+observed graphs, respectively.
+
+Mean reachability loss is defined as
+\begin{equation}
+L_p =
+\frac{1}{|C|}
+\sum_{v \in C}
+\left(R_G(v)-R_{G_p}(v)\right),
+\end{equation}
+where $C$ is the fixed set of candidate
+users and groups.
+
+This metric represents the average number
+of privileged targets becoming unreachable
+per candidate, rather than the percentage
+of candidates losing reachability.
+
+Ranking agreement was computed using Spearman
+correlation over the same candidate set.
+Top-20 overlap was calculated as the
+intersection size of the reference and
+observed top-20 candidate sets divided by 20.
+Undefined Spearman correlations were recorded
+as missing values rather than assigned an
+arbitrary correlation.
+
+
+\subsection{Machine Learning Evaluation}
+
+Machine learning experiments used five
+independently generated synthetic graph
+realizations.
+
+
+The enhanced feature representation included
+observed in-degree and out-degree, binary
+user and group indicators, observed structural
+exposure score, number of reachable privileged
+targets, and shortest distance to the nearest
+reachable privileged target.
+
+Unreachable distances were encoded as $-1$.
+All seven graph-derived features were computed
+from the observed security projection rather
+than the complete reference graph.
+
+The complete-graph structural score was retained
+separately as the supervised prediction target.
+The observed structural score also served as
+the direct non-learning baseline.
+
+
+
+The initial multi-graph dataset contained
+88,250 candidate-level observations from
+3,530 graph-specific candidate identities.
+
+For each candidate, 25 observations were
+generated using five missing-relationship
+rates and five masking seeds.
+
+The prediction target was the candidate's
+structural exposure score computed on the
+complete security projection.
+This reference score remained fixed across
+all masking configurations for the same
+candidate and graph.
+
+Features were extracted from the corresponding
+incomplete observed graph.
+Graph realizations, rather than individual
+observations, were assigned to training,
+validation, and test partitions.
+
+
+Graph-level separation was enforced:
+\begin{itemize}
+    \item Training graphs: seeds 1--3.
+    \item Validation graph: seed 4.
+    \item Held-out test graph: seed 5.
+\end{itemize}
+
+The enhanced Random Forest estimator was
+compared against direct observed-graph
+structural exposure scoring.
+
+Prediction accuracy was evaluated using
+mean absolute error (MAE), root mean squared
+error (RMSE), and Spearman correlation.
+
+The final held-out comparison used observations
+with 10\%--40\% missing relationships.
+The held-out test graph was excluded from
+model training and validation.
+
+
+The enhanced estimator was a Random Forest
+regressor with 100 trees, maximum depth 10,
+minimum leaf size five, and random state 42.
+
+The model used seven observed-graph features:
+in-degree, out-degree, user and group indicators,
+observed exposure score, observed reachable-target
+count, and observed nearest-target distance.
+Neither masking seed nor missing-relationship
+rate was used as a predictor.
+
+The final model was fitted using 42,360
+observations from training graphs 1--3
+and evaluated on 14,120 observations
+from the held-out graph 5.
+
+Observations with zero missing relationships
+were excluded from the primary evaluation.
+The validation graph was not included in
+the final model fit or held-out evaluation.
+
+Because multiple masked observations share
+the same candidate identity and reference
+score, observation counts do not represent
+statistically independent security cases.
+
+
+\subsection{Reproducibility and Scope}
+
+The experiments were implemented in Python
+using graph-analysis and machine learning
+libraries.
+
+Generator configurations, graph seeds,
+masking seeds, evaluation scripts, and
+aggregated experimental results were retained
+for reproducibility.
+
+All experiments used synthetic AD graphs.
+No production Active Directory environment
+was targeted or modified.
+
+
+
+\section{Experimental Results}
+
+\subsection{Ranking Stability Under Incomplete Visibility}
+
+Figure~\ref{fig:ranking_stability} illustrates the
+relationship between missing graph visibility
+and structural exposure-ranking agreement.
+
+The experiments show that increasing relationship
+loss generally reduces agreement with the
+complete-graph reference ranking.
+
+At 40\% missing relationships, ranking agreement
+varied across masking seeds, indicating sensitivity
+to which relationships were withheld.
+
+Mean Spearman correlation decreased from
+1.000 at full visibility to 0.879, 0.706,
+0.703, and 0.588 at missing-relationship
+rates of 10\%, 20\%, 30\%, and 40\%,
+respectively.
+
+At 40\% masking, the sample standard
+deviation across five masking seeds was
+0.109. Mean reachability loss at the same
+masking rate was 0.543 privileged targets
+per candidate.
+
+These measurements were obtained from
+25 masking runs on a single reference
+graph and should not be interpreted as
+independent cross-graph estimates.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\columnwidth
+    ]{figures/ranking_stability.png}
+    \caption{
+        Spearman ranking correlation under
+        uniform relationship visibility loss.
+        Points represent means across five
+        masking seeds; error bars represent
+        standard deviations.
+    }
+    \label{fig:ranking_stability}
+\end{figure}
+
+Figure~\ref{fig:reachability_loss} shows the
+mean loss of privileged-target reachability
+under uniform relationship masking.
+
+Mean reachability loss increased from zero
+at full visibility to approximately 0.172,
+0.415, 0.397, and 0.543 privileged targets
+per candidate at masking rates of 10\%,
+20\%, 30\%, and 40\%, respectively.
+
+The measured loss was not strictly monotonic
+across masking rates because different
+masking seeds selected different relationships.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\columnwidth
+    ]{figures/reachability_loss.png}
+    \caption{
+        Mean privileged-target reachability
+        loss under uniform relationship
+        masking. Values represent the average
+        number of newly unreachable privileged
+        targets per candidate. Error bars
+        indicate sample standard deviations
+        across five masking seeds.
+    }
+    \label{fig:reachability_loss}
+\end{figure}
+
+
+\subsection{Relationship-Specific Visibility Sensitivity}
+
+Figure~\ref{fig:relationship_sensitivity} compares
+ranking stability when missing relationships are
+restricted to different Active Directory
+relationship categories.
+
+Membership relationships exhibited the strongest
+observed ranking sensitivity under the evaluated
+masking conditions.
+
+Under membership-specific masking, mean
+Spearman correlation decreased from 1.000
+at full visibility to 0.927, 0.802, 0.700,
+and 0.630 at missing rates of 10\%, 20\%,
+30\%, and 40\%, respectively.
+
+At 40\% membership masking, the sample
+standard deviation was 0.043, and mean
+reachability loss was 0.504 privileged
+targets per candidate.
+
+In contrast, ACL-permission, administrative,
+and group-modification masking produced
+Spearman correlation of 1.000 and mean
+reachability loss of zero across all
+evaluated rates.
+
+These results should not be interpreted as
+evidence that the other relationship categories
+are universally unimportant.
+The observed sensitivity depends on the
+selected graph projection, the number of
+eligible edges, and the masking strategy.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\columnwidth
+    ]{figures/relationship_sensitivity.png}
+    \caption{
+        Structural exposure-ranking sensitivity
+        under relationship-category-specific
+        visibility loss. Error bars represent
+        standard deviations across five
+        masking seeds.
+    }
+    \label{fig:relationship_sensitivity}
+\end{figure}
+
+\subsection{Held-Out Machine Learning Evaluation}
+
+The final evaluation compared direct observed-graph
+structural scoring with an enhanced Random Forest
+estimator on the held-out synthetic graph generated
+using seed five.
+
+The evaluation used observations with
+10\%--40\% missing relationships.
+Training and test graphs were separated
+to prevent graph-level data leakage.
+
+Table~\ref{tab:ml_results} summarizes the
+held-out evaluation results.
+
+\begin{table}[t]
+\centering
+\caption{Held-Out Graph Evaluation Results}
+\label{tab:ml_results}
+\begin{tabular}{lccc}
+\toprule
+Method & MAE & RMSE & Spearman \\
+\midrule
+Structural & 0.06564 & 0.28621 & 0.75196 \\
+Random Forest & 0.13631 & 0.27457 & 0.46967 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The structural baseline achieved lower mean
+absolute error and stronger Spearman
+rank correlation than the Random Forest
+estimator.
+
+The Random Forest achieved slightly lower
+root mean squared error.
+
+Therefore, the results do not support a
+general claim that the evaluated machine
+learning estimator outperforms direct
+structural exposure scoring.
+
+
+Figure~\ref{fig:ml_comparison} presents the
+mean absolute error of both methods across
+the evaluated missing-relationship rates.
+
+The structural baseline maintained lower
+mean absolute error than the enhanced
+Random Forest at every evaluated
+missing-relationship rate.
+
+At 10\% masking, mean MAE was 0.0322
+for structural scoring and 0.0874 for
+Random Forest. At 40\% masking, these
+values increased to 0.0867 and 0.1738,
+respectively.
+
+The error bars in Fig.~\ref{fig:ml_comparison}
+represent sample standard deviations
+across five masking seeds on the
+held-out synthetic graph.
+
+
+Both methods showed variation across masking
+seeds, indicating that the identity of missing
+relationships can influence estimation error.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\columnwidth
+    ]{figures/ml_comparison.png}
+    \caption{
+        Mean absolute error of structural
+        scoring and enhanced Random Forest
+        across missing-relationship rates
+        on the held-out graph.
+        Error bars represent standard
+        deviations across masking seeds.
+    }
+    \label{fig:ml_comparison}
+\end{figure}
+
+
+\subsection{Positive-Exposure Classification Analysis}
+
+To examine the behavior of the two estimators
+on candidates with nonzero reference exposure,
+we evaluated thresholded structural exposure
+predictions on the held-out test graph.
+
+A candidate was classified as having positive
+exposure when its predicted structural score
+was greater than zero.
+
+Table~\ref{tab:positive_exposure} summarizes
+the resulting classification metrics.
+
+\begin{table}[t]
+\centering
+\caption{Positive-Exposure Classification Results}
+\label{tab:positive_exposure}
+\begin{tabular}{lcc}
+\toprule
+Metric & Structural & Random Forest \\
+\midrule
+Precision & 1.000 & 0.143 \\
+Recall & 0.592 & 1.000 \\
+F1-score & 0.744 & 0.250 \\
+False-positive rate & 0.000 & 0.898 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The structural baseline achieved perfect
+precision under the selected threshold,
+but failed to identify some candidates
+with nonzero reference exposure.
+
+The enhanced Random Forest achieved full
+recall while producing a substantially
+higher false-positive rate.
+
+These results illustrate a trade-off between
+sensitivity and false-positive predictions.
+They do not establish real-world compromise
+detection accuracy because the classification
+labels are derived from structural exposure
+scores rather than observed attacks.
+
+
+Because observed graphs were constructed by
+removing edges from complete reference graphs,
+observed reachability cannot exceed complete-graph
+reachability under the selected structural model.
+
+Consequently, the direct structural baseline
+cannot produce positive exposure for a candidate
+whose complete-graph reference exposure is zero.
+Its zero false-positive rate is therefore a
+property of the experimental construction,
+rather than independent evidence of superior
+real-world detection capability.
+
+In contrast, the Random Forest predictions
+were not constrained to preserve this
+reachability relationship.
+The reported classification metrics were
+computed over repeated masked observations
+using a zero-score decision threshold.
+
+
+
+\section{Discussion and Limitations}
+
+\subsection{Interpretation of Visibility-Loss Effects}
+
+The results demonstrate that incomplete
+relationship visibility can substantially
+alter structural exposure estimates in
+synthetic Active Directory graphs.
+Under uniform masking, mean privileged-target
+reachability loss increased from zero to
+approximately 0.543 targets per candidate
+at 40\% missing relationships.
+
+Although reachability loss generally increased
+with masking, the aggregated measurements
+were not strictly monotonic. Different
+masking seeds withheld different relationships,
+producing variation in the observed graph
+structure and resulting exposure estimates.
+
+From a defensive perspective, these findings
+suggest that low observed exposure should
+not automatically be interpreted as evidence
+of low underlying privilege-escalation
+exposure. Incomplete relationship collection
+may conceal paths to privileged targets,
+even when the observed graph appears
+relatively disconnected.
+
+\subsection{Relationship-Specific Sensitivity}
+
+Membership relationships exhibited the
+strongest ranking sensitivity under the
+evaluated category-specific masking scenarios.
+At 40\% membership masking, mean Spearman
+correlation decreased to approximately 0.630.
+
+This behavior is consistent with the role
+of group membership in connecting security
+principals to privileged groups within
+the selected graph projection. However,
+the experiment does not establish that
+membership relationships are universally
+more important than other Active Directory
+relationship categories.
+
+ACL-permission, administrative, and
+group-modification masking produced no
+measured change in ranking correlation
+or mean reachability loss under the
+evaluated conditions. Nevertheless,
+unchanged rank correlation does not
+mathematically guarantee identical
+candidate-level exposure scores.
+
+These findings are conditional on the
+reference graph, eligible relationship
+counts, projection policy, and selected
+structural exposure function.
+
+\subsection{Cross-Graph Variation}
+
+The five independently generated synthetic
+graphs exhibited substantial differences
+in complete-graph structural exposure
+prevalence. The proportion of candidates
+with nonzero reference exposure ranged
+from approximately 0.57\% to 27.93\%.
+
+Figure~\ref{fig:exposure_distribution}
+illustrates this variation across the
+five graph realizations. Such differences
+indicate that independently generated
+graphs can exhibit distinct structural
+exposure distributions despite using
+similar generator configurations.
+
+This variation presents an additional
+challenge for machine learning models
+trained on graph-derived features, since
+relationships between observed features
+and reference exposure may differ across
+graph realizations.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\columnwidth
+    ]{figures/exposure_distribution.png}
+    \caption{Percentage of candidate nodes
+    with nonzero complete-graph structural
+    exposure across five independently
+    generated synthetic Active Directory
+    graphs.}
+    \label{fig:exposure_distribution}
+\end{figure}
+
+\subsection{Machine Learning Implications}
+
+The enhanced Random Forest did not
+consistently outperform direct observed-graph
+structural scoring on the held-out graph.
+The structural baseline achieved lower
+mean absolute error and stronger Spearman
+ranking correlation, whereas Random Forest
+achieved slightly lower root mean squared
+error.
+
+The Random Forest also produced a
+substantially higher false-positive rate
+when continuous predictions were
+thresholded at zero.
+
+The structural baseline directly applies
+the defined exposure function to observed
+relationships, whereas the Random Forest
+learns an approximation of complete-graph
+reference scores from incomplete-graph
+features. Differences in graph structure
+and exposure prevalence may therefore
+affect the learned mapping.
+
+These results emphasize the importance
+of comparing graph-derived learning
+approaches against transparent structural
+baselines. They do not establish that
+machine learning is inherently unsuitable
+for incomplete-graph security analysis.
+
+\subsection{Threats to Validity}
+
+Several limitations constrain the
+generalizability of these findings.
+
+First, all evaluated graphs were generated
+synthetically using ADSynth rather than
+collected from production Active Directory
+environments.
+
+Second, ranking-stability and
+relationship-specific sensitivity
+experiments used a single reference graph.
+Although five masking seeds were evaluated,
+these repetitions do not constitute
+independent graph realizations.
+
+Third, the machine learning evaluation
+used only five independently generated
+graphs, with one graph reserved for
+held-out testing. Consequently,
+cross-graph generalization remains
+insufficiently established.
+
+Fourth, the security-aware relationship
+projection simplifies conditional
+permission dependencies and does not
+capture all possible exploitation
+requirements.
+
+Fifth, missing relationships were
+simulated through controlled random
+masking rather than empirically
+observed collection failures.
+
+Sixth, supervised prediction targets
+were derived from the same structural
+exposure framework used by the baseline,
+rather than independently observed
+compromise outcomes.
+
+Finally, repeated observations of the
+same candidate under different masking
+conditions are not statistically
+independent.
+
+Accordingly, the reported measurements
+characterize structural exposure-estimation
+behavior under controlled synthetic
+visibility loss, not real-world attack
+success probabilities.
+
+
+
+
+
+\section{Conclusion}
+
+This study examined the robustness of
+Active Directory structural exposure
+rankings under incomplete relationship
+visibility using controlled experiments
+on synthetic ADSynth attack graphs.
+
+For ranking stability and relationship-specific
+sensitivity, experiments on a single reference
+graph demonstrated that missing relationships
+can substantially alter privileged-target
+reachability and structural ranking agreement.
+Membership relationships exhibited the
+strongest sensitivity under the evaluated
+category-specific masking conditions.
+
+A separate graph-level machine learning
+evaluation used five independently generated
+synthetic graphs. On the held-out test graph,
+direct structural scoring achieved lower
+mean absolute error and stronger Spearman
+ranking correlation than the enhanced
+Random Forest estimator, although the latter
+achieved slightly lower root mean squared
+error.
+
+These findings demonstrate the importance
+of accounting for incomplete graph
+observations when interpreting security
+prioritization results. They also emphasize
+the need to evaluate learned exposure
+estimators against transparent structural
+baselines before claiming predictive
+improvements.
+
+Future research should investigate
+additional independent graph realizations,
+empirically informed visibility-loss models,
+richer Active Directory permission semantics,
+and uncertainty-aware ranking approaches.
+
+The conclusions remain limited to the
+evaluated synthetic graphs and structural
+exposure model and do not establish
+real-world compromise probabilities.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
