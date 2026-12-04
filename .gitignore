@@ -18,3 +18,7 @@ datasets/
 /results/ml_features.csv
 /results/ml_multigraph_features.csv
 /results/ml_multigraph_enhanced.csv
+
+# Local literature backups
+literature/*.backup.csv
+literature/*.pre_expansion.csv
