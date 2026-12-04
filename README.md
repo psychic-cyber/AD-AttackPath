@@ -302,8 +302,7 @@ The project is intended for academic research, defensive security analysis, and 
 
 ## 🤝 Authors and Acknowledgment
 
-**Zaeem Ahmad** — First Author  
-**Muhammad Ehsan Ul Haq** — Second Author
+**Zaeem Ahmad** — Author
 
 **King Fahd University of Petroleum and Minerals (KFUPM)**  
 Dhahran, Saudi Arabia
