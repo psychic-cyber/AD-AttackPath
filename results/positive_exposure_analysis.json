@@ -1,0 +1,26 @@
+{
+  "Structural Baseline": {
+    "positive_mae": 0.503713768115942,
+    "zero_mae": 0.0,
+    "precision": 1.0,
+    "recall": 0.5918478260869565,
+    "f1": 0.7435984977808126,
+    "false_positive_rate": 0.0,
+    "tp": 1089,
+    "fp": 0,
+    "tn": 12280,
+    "fn": 751
+  },
+  "Enhanced Random Forest": {
+    "positive_mae": 0.4409351850897133,
+    "zero_mae": 0.09066365968092482,
+    "precision": 0.14304594573583146,
+    "recall": 1.0,
+    "f1": 0.2502890566551044,
+    "false_positive_rate": 0.8976384364820847,
+    "tp": 1840,
+    "fp": 11023,
+    "tn": 1257,
+    "fn": 0
+  }
+}

@@ -13,3 +13,8 @@ datasets/
 *.vmdk
 *.vbox
 *.iso
+
+# Large generated ML feature datasets
+/results/ml_features.csv
+/results/ml_multigraph_features.csv
+/results/ml_multigraph_enhanced.csv

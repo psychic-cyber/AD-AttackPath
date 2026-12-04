@@ -1,0 +1,25 @@
+{
+  "experiment": "held_out_graph_evaluation",
+  "train_graphs": [
+    "vul_1k_seed1",
+    "vul_1k_seed2",
+    "vul_1k_seed3"
+  ],
+  "test_graph": "vul_1k_seed5",
+  "missing_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "observed_structural_baseline": {
+    "mae": 0.06563975448536355,
+    "rmse": 0.2862147270899029,
+    "spearman": 0.7519632796929947
+  },
+  "enhanced_random_forest": {
+    "mae": 0.13630810775119187,
+    "rmse": 0.2745734434077174,
+    "spearman": 0.4696720924932365
+  }
+}

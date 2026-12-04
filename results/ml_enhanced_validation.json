@@ -1,0 +1,27 @@
+{
+  "model": "Enhanced Random Forest",
+  "train_graphs": [
+    "vul_1k_seed1",
+    "vul_1k_seed2",
+    "vul_1k_seed3"
+  ],
+  "validation_graphs": [
+    "vul_1k_seed4"
+  ],
+  "missing_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "enhanced_rf": {
+    "mae": 0.11475692848858338,
+    "rmse": 0.2039496494112663,
+    "spearman": 0.27725454207623224
+  },
+  "observed_structural_baseline": {
+    "mae": 0.02186024551463645,
+    "rmse": 0.1775041173541711,
+    "spearman": 0.800015892251154
+  }
+}

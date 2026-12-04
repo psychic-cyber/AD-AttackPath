@@ -2,7 +2,7 @@
 import re
 from collections import Counter
 
-from build_graph import (
+from scripts.build_graph import (
     DATASET_PATH,
     build_graph,
     load_records,
