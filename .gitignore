@@ -22,3 +22,5 @@ datasets/
 # Local literature backups
 literature/*.backup.csv
 literature/*.pre_expansion.csv
+
+literature/*.backup.md
