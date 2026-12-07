@@ -10,7 +10,7 @@
 ![Research](https://img.shields.io/badge/Research-Academic-0F766E)
 ![Status](https://img.shields.io/badge/Status-Manuscript%20Prepared-64748B)
 
-**Author:** Zaeem Ahmad
+**Author:** Zaeem Ahmad and Muhammad Ehsan Ul Haq
 **Institution:** King Fahd University of Petroleum and Minerals (KFUPM)  
 **Research Domain:** Active Directory Security · Attack Graph Analysis · Security Analytics
 
@@ -324,7 +324,8 @@ The project is intended for academic research, defensive security analysis, and 
 
 ## 🤝 Authors and Acknowledgment
 
-**Zaeem Ahmad** — Author
+**Zaeem Ahmad** — First Author
+**Muhammad Ehsan Ul Haq** — Second Author
 
 **King Fahd University of Petroleum and Minerals (KFUPM)**  
 Dhahran, Saudi Arabia
