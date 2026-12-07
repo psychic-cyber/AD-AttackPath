@@ -272,6 +272,28 @@ The manuscript includes the experimental methodology, research questions, numeri
 
 The paper is an **academic research manuscript**, not a claim of IEEE publication or peer-reviewed acceptance.
 
+
+---
+
+## 🖥️ Practical Active Directory Lab
+
+Alongside the synthetic graph experiments, a separate
+virtualized Active Directory lab was configured using
+Windows Server 2025 and Kali Linux in Oracle VirtualBox.
+
+The documented lab setup includes:
+
+- Windows Server configuration (`DC01`).
+- Active Directory Domain Services role installation.
+- Kali Linux network configuration.
+- Isolated VirtualBox Internal Network.
+- Verified ICMP connectivity between both virtual machines.
+
+The practical lab documentation is maintained separately
+from the quantitative ADSynth research experiments.
+
+📁 **[Explore Windows Server & Kali Linux AD Lab](lab-notes/windows-server-kali-ad-lab/README.md)**
+
 ---
 
 ## ⚠️ Research Limitations
