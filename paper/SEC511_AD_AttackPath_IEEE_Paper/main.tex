@@ -131,12 +131,17 @@ our experiments preserve a complete reference graph
 while withholding selected relationships
 from the observed graph.
 
-Using five independently seeded synthetic AD graphs,
-we evaluate uniform and relationship-specific
-visibility loss, measure changes in ranking agreement
-and privileged-target reachability, and compare
-direct structural scoring with graph-derived
-machine learning estimators.
+
+The study uses two complementary experimental
+settings. Uniform and relationship-specific
+visibility-loss experiments evaluate ranking
+agreement and privileged-target reachability
+on a single synthetic reference graph.
+A separate machine learning evaluation uses
+five independently generated synthetic AD
+graphs to compare direct structural scoring
+with graph-derived Random Forest estimation.
+
 
 The study addresses three research questions:
 \begin{itemize}
@@ -225,6 +230,14 @@ of Active Directory attack graphs.
 Zhang et al.\ developed anytime algorithms for
 partitioning attack graphs through selected edge
 removal~\cite{zhang2024partitioning}.
+Guo et al. investigated defensive optimization
+for Active Directory-style attack graphs using
+fixed-parameter algorithms and graph-based
+heuristics~\cite{guo2022adgraphs}. Their work
+demonstrates the relevance of graph structure
+for defensive attack-path prioritization, while
+addressing edge interdiction rather than
+observational relationship incompleteness.
 Nguyen et al.\ introduced an alpha-metagraph
 representation that captures dependencies between
 permissions and supports scalable AD defense
@@ -247,6 +260,18 @@ processing~\cite{zeng2019survey}.
 Buldas et al.\ investigated quantitative evaluation
 of attack trees when attribute information is
 incomplete~\cite{buldas2020incomplete}.
+
+
+Recent work has also examined incomplete graph
+learning as a broader research problem. Xia et al.
+provided a comprehensive survey of learning
+methods for incomplete graphs, covering different
+forms of missing graph information and associated
+learning approaches~\cite{xia2025incomplete}.
+This broader literature provides additional
+context for studying incomplete graph observations
+in security-related applications.
+
 
 More recently, Palma et al.\ investigated
 progressive attack-graph generation using partial
@@ -289,6 +314,14 @@ Palma et al.~\cite{palma2025progressive}
 & Progressive attack-graph generation
 & Partial-graph context \\
 
+Guo et al.~\cite{guo2022adgraphs}
+& AD attack-graph defense
+& Edge-interdiction optimization \\
+
+Xia et al.~\cite{xia2025incomplete}
+& Incomplete graph learning
+& Broader missing-graph context \\
+
 \textbf{This study}
 & \textbf{Incomplete AD graph visibility}
 & \textbf{Ranking and reachability robustness} \\
@@ -309,8 +342,6 @@ Active Directory graph while the complete
 reference graph remains unchanged, enabling
 direct measurement of structural ranking
 and reachability disagreement.
-
-
 
 
 \subsection{Research Positioning}
@@ -387,6 +418,51 @@ for RQ3.
     validation, and held-out test partitions.}
     \label{fig:research_workflow}
 \end{figure*}
+
+\subsection{Supplementary Practical AD Lab Environment}
+
+Alongside the synthetic graph experiments, a supplementary
+virtualized Active Directory lab was configured using
+Oracle VirtualBox, Windows Server 2025, and Kali Linux.
+
+The Windows Server virtual machine was configured with
+the hostname \texttt{DC01} and IP address
+\texttt{10.10.50.10}. Kali Linux was assigned the IP
+address \texttt{10.10.50.20}. Both virtual machines
+were connected through an isolated VirtualBox Internal
+Network named \texttt{AD-LAB}, using the subnet
+\texttt{10.10.50.0/24}.
+
+Active Directory Domain Services (AD DS) was installed
+on the Windows Server system. Network connectivity
+between the two virtual machines was verified using
+ICMP, with four packets successfully received and
+no packet loss. ARP connectivity was also inspected
+during network troubleshooting.
+
+The domain name \texttt{adlab.test} was designated
+for the lab environment; however, successful domain
+controller promotion was not independently verified.
+
+This practical environment was maintained separately
+from the ADSynth-based quantitative experiments.
+Consequently, the practical connectivity observations
+are not treated as validation of the synthetic
+attack-graph ranking results.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\columnwidth
+    ]{figures/ad_lab_network_topology.png}
+    \caption{
+        Virtualized Active Directory lab architecture
+        showing Windows Server and Kali Linux systems
+        connected through an isolated VirtualBox
+        Internal Network.
+    }
+    \label{fig:ad_lab_topology}
+\end{figure}
 
 
 \subsection{Synthetic Dataset Generation}
@@ -655,10 +731,13 @@ masking seeds, evaluation scripts, and
 aggregated experimental results were retained
 for reproducibility.
 
-All experiments used synthetic AD graphs.
+All quantitative attack-graph experiments used
+synthetic ADSynth graphs. The supplementary
+Windows Server and Kali Linux environment
+was maintained separately for practical
+infrastructure and network-connectivity work.
 No production Active Directory environment
 was targeted or modified.
-
 
 
 \section{Experimental Results}
